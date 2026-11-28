@@ -86,6 +86,33 @@
       technologies: ["React", "JavaScript", "CSS"],
       source: githubBase + "blob/main/week12/word-counter.html",
       website: demoBase + "week12/word-counter.html"
+    },
+    {
+      id: "multi-step-registration",
+      title: "Multi-Step Registration",
+      category: "React forms",
+      description: "A three-step registration form with validation, progress, and a review screen.",
+      technologies: ["React", "JavaScript", "CSS"],
+      source: githubBase + "blob/main/week13/registration-wizard.html",
+      website: demoBase + "week13/registration-wizard.html"
+    },
+    {
+      id: "student-profile-editor",
+      title: "Student Profile Editor",
+      category: "React forms",
+      description: "Edit and preview a student profile with form checks, a photo, and skills tags.",
+      technologies: ["React", "JavaScript", "CSS"],
+      source: githubBase + "blob/main/week13/student-profile-editor.html",
+      website: demoBase + "week13/student-profile-editor.html"
+    },
+    {
+      id: "course-feedback",
+      title: "Course Feedback",
+      category: "React forms",
+      description: "A feedback form with star ratings, topic checkboxes, an eight-digit ID check, and a live comment counter.",
+      technologies: ["React", "JavaScript", "CSS"],
+      source: githubBase + "blob/main/week13/course-feedback.html",
+      website: demoBase + "week13/course-feedback.html"
     }
   ];
 
