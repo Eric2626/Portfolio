@@ -39,7 +39,7 @@
 
   function ReactShowcase() {
     const [active, setActive] = useState("forms");
-    const [note, setNote] = useState("I am learning React at Gachon University.");
+    const [note, setNote] = useState("Web Programming");
     const project = topics.find(item => item.id === active) || topics[0];
 
     return e("div", {className: "react-showcase"},
@@ -72,7 +72,7 @@
       ),
       e("div", {className: "react-showcase-note"},
         e("div", {className: "react-showcase-note-head"},
-          e("label", {htmlFor: "react-short-note"}, "My short note"),
+          e("label", {htmlFor: "react-short-note"}, "Web Programming"),
           e("span", null, note.length + " / 100")
         ),
         e("input", {
@@ -81,13 +81,9 @@
           value: note,
           maxLength: 100,
           onChange: event => setNote(event.target.value),
-          placeholder: "Write a short note..."
+          placeholder: "Web Programming"
         }),
-        e("p", {className: "react-showcase-note-preview", "aria-live": "polite"},
-          note.trim() ? note : "Your note will appear here."
-        ),
-        e("p", {className: "react-showcase-help"},
-          "The preview updates as you type using React state.")
+
       )
     );
   }
