@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Portfolio Route</title></head>
+<body><script>
+(function(){
+  const prefix="/Portfolio/router";
+  const path=window.location.pathname;
+  if(path===prefix||path.startsWith(prefix+"/")){
+    const relative=path.slice(prefix.length)||"/";
+    location.replace(prefix+"/index.html?restore="+encodeURIComponent(relative+location.search+location.hash));
+  }else{
+    document.body.innerHTML='<h1>Page not found</h1><p><a href="/Portfolio/">Go back to portfolio</a></p>';
+  }
+}());
+</script><noscript><p>This site uses JavaScript. <a href="/Portfolio/">Portfolio</a></p></noscript></body></html>
