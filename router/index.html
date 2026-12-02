@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eric Munkhtulga Davaasuren | React Router Portfolio</title>
+<meta name="description" content="Eric's React Router portfolio with Home, About, Projects, and Contact pages.">
+<link rel="stylesheet" href="styles.css">
+<script>
+(function(){
+ const base="/Portfolio/router";
+ const params=new URLSearchParams(location.search);
+ const restore=params.get("restore");
+ if(restore && restore.startsWith("/") && !restore.startsWith("//")){
+   history.replaceState(null,"",base+restore);
+ }else if(location.pathname.endsWith("/router/index.html")){
+   history.replaceState(null,"",base+"/");
+ }
+}());
+</script>
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-router@6.30.1/dist/umd/react-router.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-router-dom@6.30.1/dist/umd/react-router-dom.production.min.js"></script>
+<script src="data.js"></script>
+</head>
+<body>
+<div id="root"><main class="loading">Loading portfolio...</main></div>
+<script src="app.js?v=1"></script>
+</body>
+</html>
