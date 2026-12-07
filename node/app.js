@@ -136,6 +136,10 @@
     async function refresh(){
       setPending(true);setFailure("");
       try{
+        if(!local){
+          setTime(new Date().toISOString());
+          return;
+        }
         const res=await fetch("/api/time",{cache:"no-store"});
         if(!res.ok)throw Error("HTTP "+res.status);
         const result=await res.json();
@@ -151,14 +155,11 @@
           e("div",null,...data.skills.map(skill=>e("span",{className:"tag",key:skill},skill))),
           e("p",{className:"muted"},local?"Node.js API · "+data.runtime:"Node.js profile data · Static preview")):null),
       e("article",{className:"card"},
-        e("h2",null,"Server Time"),
-        local?e(React.Fragment,null,
-          e("button",{onClick:refresh,disabled:pending},pending?"Loading...":"Get Server Time"),
-          time&&e("p",{role:"status"},new Date(time).toLocaleString()),
-          failure&&e(Failure,{message:failure})):
-          e(React.Fragment,null,e("p",{className:"muted"},"Start the Node.js server locally."),
-            e("pre",null,"cd node\nnpm start"),
-            e("a",{className:"btn",href:"http://localhost:3001/Portfolio/node/#/server",target:"_blank",rel:"noopener noreferrer"},"Open Local Server"))));
+        e("h2",null,local?"Server Time":"Browser Time"),
+        e("button",{onClick:refresh,disabled:pending},pending?"Loading...":local?"Get Server Time":"Get Time"),
+        time&&e("p",{role:"status"},new Date(time).toLocaleString()),
+        failure&&e(Failure,{message:failure}),
+        !local&&e("p",{className:"muted",style:{marginTop:12}},"Browser preview. Node.js API runs locally.")));
   }
   function Contact(){
     const [form,setForm]=useState({name:"",email:"",message:""});
